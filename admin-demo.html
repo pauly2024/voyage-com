@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyage.com - Admin Panel (Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' },
+            success: { 50: '#f0fdf4', 100: '#dcfce7', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a' },
+            warning: { 50: '#fffbeb', 100: '#fef3c7', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+            danger: { 50: '#fef2f2', 100: '#fee2e2', 400: '#f87171', 500: '#ef4444', 600: '#dc2626' },
+            dark: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    * { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="dark bg-dark-950 min-h-screen text-white font-sans">
+  
+  <!-- HEADER ADMIN -->
+  <header class="bg-dark-900 border-b border-dark-700 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold">Voyage.com <span class="text-primary-400 text-sm font-normal">Admin</span></h1>
+          <p class="text-xs text-dark-400">Paul Valerio Naar • Administrador</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="px-2 py-1 text-xs bg-primary-500/20 text-primary-400 rounded-full">MODO ADMIN</span>
+        <button class="px-3 py-1.5 text-sm bg-danger-600 hover:bg-danger-700 rounded-lg">Ver como Vendedor</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    
+    <!-- STATS GLOBALES -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      <div class="card p-4 bg-dark-900 border border-dark-700 rounded-xl">
+        <p class="text-xs text-dark-400 uppercase tracking-wider">Vendedores Activos</p>
+        <p class="text-3xl font-bold text-primary-400 mt-1">12</p>
+        <p class="text-xs text-success-400">+2 esta semana</p>
+      </div>
+      <div class="card p-4 bg-dark-900 border border-dark-700 rounded-xl">
+        <p class="text-xs text-dark-400 uppercase tracking-wider">Ventas Hoy (Global)</p>
+        <p class="text-3xl font-bold text-white mt-1">$48,500</p>
+        <p class="text-xs text-dark-400">18 transacciones</p>
+      </div>
+      <div class="card p-4 bg-dark-900 border border-dark-700 rounded-xl">
+        <p class="text-xs text-dark-400 uppercase tracking-wider">Comisiones Pagadas</p>
+        <p class="text-3xl font-bold text-warning-400 mt-1">$3,890</p>
+        <p class="text-xs text-dark-400">Spiff: $1,200</p>
+      </div>
+      <div class="card p-4 bg-dark-900 border border-dark-700 rounded-xl">
+        <p class="text-xs text-dark-400 uppercase tracking-wider">Efectivo Esperado (DOP)</p>
+        <p class="text-3xl font-bold text-emerald-400 mt-1">2,813,000</p>
+        <p class="text-xs text-dark-400">Real: 2,845,000</p>
+      </div>
+      <div class="card p-4 bg-dark-900 border border-dark-700 rounded-xl">
+        <p class="text-xs text-dark-400 uppercase tracking-wider">Meta Mensual Global</p>
+        <p class="text-3xl font-bold text-purple-400 mt-1">72%</p>
+        <div class="mt-2 h-2 bg-dark-700 rounded-full"><div class="h-full bg-purple-500 rounded-full" style="width:72%"></div></div>
+      </div>
+    </div>
+
+    <!-- TABS ADMIN -->
+    <div class="bg-dark-900 border border-dark-700 rounded-xl overflow-hidden">
+      <nav class="flex border-b border-dark-700 overflow-x-auto" role="tablist">
+        <button class="tab-btn tab-active px-4 py-3 text-sm font-medium text-primary-400 border-b-2 border-primary-400 whitespace-nowrap" data-tab="dashboard">📊 Dashboard Global</button>
+        <button class="tab-btn tab-inactive px-4 py-3 text-sm font-medium text-dark-400 hover:text-white whitespace-nowrap" data-tab="vendedores">👥 Vendedores</button>
+        <button class="tab-btn tab-inactive px-4 py-3 text-sm font-medium text-dark-400 hover:text-white whitespace-nowrap" data-tab="arqueo">💰 Arqueo Global</button>
+        <button class="tab-btn tab-inactive px-4 py-3 text-sm font-medium text-dark-400 hover:text-white whitespace-nowrap" data-tab="metas">🎯 Metas</button>
+        <button class="tab-btn tab-inactive px-4 py-3 text-sm font-medium text-dark-400 hover:text-white whitespace-nowrap" data-tab="config">⚙️ Config Global</button>
+      </nav>
+
+      <!-- TAB: DASHBOARD -->
+      <div id="tab-dashboard" class="tab-panel p-6" style="display:block;">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="card p-6">
+            <h3 class="text-lg font-semibold mb-4">Resumen Rápido</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between"><span class="text-dark-400">Total Ventas Mes:</span><span class="font-bold text-primary-400">$342,500 USD</span></div>
+              <div class="flex justify-between"><span class="text-dark-400">Total Comisiones:</span><span class="font-bold text-warning-400">$24,150 USD</span></div>
+              <div class="flex justify-between"><span class="text-dark-400">Total Spiff:</span><span class="font-bold text-warning-400">$8,200 USD</span></div>
+              <div class="flex justify-between"><span class="text-dark-400">Efectivo Esperado:</span><span class="font-bold text-emerald-400">19,865,000 DOP</span></div>
+              <div class="flex justify-between"><span class="text-dark-400">Sueldos (quincenal x2):</span><span class="font-bold text-danger-400">88,000 DOP</span></div>
+              <div class="flex justify-between border-t border-dark-700 pt-3"><span class="text-dark-400">Neto Empresa:</span><span class="font-bold text-success-400 text-lg">19,777,000 DOP</span></div>
+            </div>
+          </div>
+          <div class="card p-6">
+            <h3 class="text-lg font-semibold mb-4">Top Vendedores del Mes</h3>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-3 bg-dark-800/50 rounded-lg">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-primary-500/20 rounded-full flex items-center justify-center text-primary-400 font-bold text-sm">1</div>
+                  <div><p class="font-medium">María García</p><p class="text-xs text-dark-400">VH-C3D4 • Sin sueldo • 11%</p></div>
+                </div>
+                <div class="text-right">
+                  <p class="font-bold text-emerald-400">$12,300</p>
+                  <p class="text-xs text-dark-400">15 ventas • 154% meta</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 bg-dark-800/50 rounded-lg">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-warning-500/20 rounded-full flex items-center justify-center text-warning-400 font-bold text-sm">2</div>
+                  <div><p class="font-medium">Paul Valerio</p><p class="text-xs text-dark-400">VH-ADMIN • Con sueldo • 7%</p></div>
+                </div>
+                <div class="text-right">
+                  <p class="font-bold text-primary-400">$15,200</p>
+                  <p class="text-xs text-dark-400">12 ventas • 72% meta</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 bg-dark-800/50 rounded-lg">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 font-bold text-sm">3</div>
+                  <div><p class="font-medium">Juan Pérez</p><p class="text-xs text-dark-400">VH-A1B2 • Con sueldo • 7%</p></div>
+                </div>
+                <div class="text-right">
+                  <p class="font-bold text-primary-400">$8,500</p>
+                  <p class="text-xs text-dark-400">8 ventas • 85% meta</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: VENDEDORES -->
+      <div id="tab-vendedores" class="tab-panel p-6" style="display:none;">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-semibold">Gestión de Vendedores</h2>
+          <button class="btn-primary px-4 py-2">+ Nuevo Vendedor</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-dark-400 uppercase tracking-wider border-b border-dark-700">
+                <th class="pb-3 px-3">ID</th>
+                <th class="pb-3 px-3">Nombre</th>
+                <th class="pb-3 px-3">Email</th>
+                <th class="pb-3 px-3">Rol</th>
+                <th class="pb-3 px-3 text-right">Sueldo</th>
+                <th class="pb-3 px-3 text-right">Comisión</th>
+                <th class="pb-3 px-3 text-right">Meta USD</th>
+                <th class="pb-3 px-3 text-right">Ventas Mes</th>
+                <th class="pb-3 px-3 text-right">Total Vendido</th>
+                <th class="pb-3 px-3">Estado</th>
+                <th class="pb-3 px-3 w-24">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-700">
+              <tr class="hover:bg-dark-800/50">
+                <td class="py-3 px-3 font-mono text-xs text-primary-400">VH-ADMIN</td>
+                <td class="py-3 px-3 font-medium">Paul Valerio Naar</td>
+                <td class="py-3 px-3 text-dark-300">paul@voyage.com</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs bg-purple-500/20 text-purple-400 rounded">Admin</span></td>
+                <td class="py-3 px-3 text-right text-emerald-400">22,000 DOP</td>
+                <td class="py-3 px-3 text-right text-warning-400">7% (con sueldo)</td>
+                <td class="py-3 px-3 text-right">$100,000</td>
+                <td class="py-3 px-3 text-right">12</td>
+                <td class="py-3 px-3 text-right font-medium text-primary-400">$15,200</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs bg-success-500/20 text-success-400 rounded">Activo</span></td>
+                <td class="py-3 px-3"><button class="text-primary-400 hover:text-primary-300 text-xs">Ver detalle</button></td>
+              </tr>
+              <tr class="hover:bg-dark-800/50">
+                <td class="py-3 px-3 font-mono text-xs">VH-A1B2</td>
+                <td class="py-3 px-3 font-medium">Juan Pérez</td>
+                <td class="py-3 px-3 text-dark-300">juan@voyage.com</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs bg-blue-500/20 text-blue-400 rounded">Vendedor</span></td>
+                <td class="py-3 px-3 text-right text-emerald-400">22,000 DOP</td>
+                <td class="py-3 px-3 text-right text-warning-400">7% (con sueldo)</td>
+                <td class="py-3 px-3 text-right">$10,000</td>
+                <td class="py-3 px-3 text-right">8</td>
+                <td class="py-3 px-3 text-right font-medium">$8,500</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs bg-success-500/20 text-success-400 rounded">Activo</span></td>
+                <td class="py-3 px-3 flex gap-1"><button class="text-primary-400 hover:text-primary-300 text-xs px-2 py-1 rounded">Editar</button><button class="text-danger-400 hover:text-danger-300 text-xs px-2 py-1 rounded">Desactivar</button></td>
+              </tr>
+              <tr class="hover:bg-dark-800/50">
+                <td class="py-3 px-3 font-mono text-xs">VH-C3D4</td>
+                <td class="py-3 px-3 font-medium">María García</td>
+                <td class="py-3 px-3 text-dark-300">maria@voyage.com</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs bg-blue-500/20 text-blue-400 rounded">Vendedor</span></td>
+                <td class="py-3 px-3 text-right text-dark-400">—</td>
+                <td class="py-3 px-3 text-right text-danger-400">11% (sin sueldo)</td>
+                <td class="py-3 px-3 text-right">$8,000</td>
+                <td class="py-3 px-3 text-right">15</td>
+                <td class="py-3 px-3 text-right font-medium text-emerald-400">$12,300</td>
+                <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs bg-success-500/20 text-success-400 rounded">Activo</span></td>
+                <td class="py-3 px-3 flex gap-1"><button class="text-primary-400 hover:text-primary-300 text-xs px-2 py-1 rounded">Editar</button><button class="text-danger-400 hover:text-danger-300 text-xs px-2 py-1 rounded">Desactivar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: ARQUEO GLOBAL -->
+      <div id="tab-arqueo" class="tab-panel p-6" style="display:none;">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <h2 class="text-xl font-semibold">Arqueo Consolidado (Todos los vendedores)</h2>
+          <div class="flex gap-2">
+            <input type="date" class="input-dark px-3 py-2 text-sm" value="2026-11-10" id="arqueoDate">
+            <button class="btn-primary px-4 py-2 text-sm">Generar Arqueo</button>
+            <button class="btn-secondary px-4 py-2 text-sm">Exportar XLSX</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-dark-400 uppercase tracking-wider border-b border-dark-700">
+                <th class="pb-3 px-3">Fecha</th>
+                <th class="pb-3 px-3 text-right">In-House USD</th>
+                <th class="pb-3 px-3 text-right">Online USD</th>
+                <th class="pb-3 px-3 text-right">Total USD</th>
+                <th class="pb-3 px-3 text-right">Total DOP</th>
+                <th class="pb-3 px-3 text-right">Efectivo Esperado</th>
+                <th class="pb-3 px-3 text-right">Efectivo Real</th>
+                <th class="pb-3 px-3 text-right">Diff</th>
+                <th class="pb-3 px-3 text-right">Comisiones</th>
+                <th class="pb-3 px-3 text-right">Sueldos (DOP)</th>
+                <th class="pb-3 px-3 text-right">Neto Empresa</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-700">
+              <tr class="hover:bg-dark-800/50 font-medium">
+                <td class="py-3 px-3">2026-11-10</td>
+                <td class="py-3 px-3 text-right text-primary-400">$32,000</td>
+                <td class="py-3 px-3 text-right text-emerald-400">$18,500</td>
+                <td class="py-3 px-3 text-right text-white">$50,500</td>
+                <td class="py-3 px-3 text-right text-purple-400">2,929,000</td>
+                <td class="py-3 px-3 text-right text-emerald-400">1,171,600</td>
+                <td class="py-3 px-3 text-right text-warning-400">1,185,000</td>
+                <td class="py-3 px-3 text-right text-success-400">+13,400</td>
+                <td class="py-3 px-3 text-right text-danger-400">385,000</td>
+                <td class="py-3 px-3 text-right text-dark-300">44,000</td>
+                <td class="py-3 px-3 text-right font-bold text-emerald-400">756,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-6">
+          <h3 class="text-sm font-medium text-dark-300 mb-3">Desglose por Vendedor - 2026-11-10</h3>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="bg-dark-800/50 border border-dark-700 rounded-lg p-4">
+              <div class="flex justify-between mb-2"><span class="font-medium">VH-ADMIN (Paul)</span><span class="text-primary-400">$15,200 USD</span></div>
+              <div class="text-xs text-dark-400 space-y-1">
+                <div class="flex justify-between"><span>In-House:</span><span>$8,500</span></div>
+                <div class="flex justify-between"><span>Online:</span><span>$6,700</span></div>
+                <div class="flex justify-between"><span>Comisiones:</span><span class="text-danger-400">$980</span></div>
+                <div class="flex justify-between"><span>Spiff:</span><span class="text-warning-400">$300</span></div>
+                <div class="flex justify-between"><span>Sueldo:</span><span class="text-emerald-400">22,000 DOP</span></div>
+              </div>
+            </div>
+            <div class="bg-dark-800/50 border border-dark-700 rounded-lg p-4">
+              <div class="flex justify-between mb-2"><span class="font-medium">VH-A1B2 (Juan)</span><span class="text-primary-400">$8,500 USD</span></div>
+              <div class="text-xs text-dark-400 space-y-1">
+                <div class="flex justify-between"><span>In-House:</span><span>$5,200</span></div>
+                <div class="flex justify-between"><span>Online:</span><span>$3,300</span></div>
+                <div class="flex justify-between"><span>Comisiones:</span><span class="text-danger-400">$595</span></div>
+                <div class="flex justify-between"><span>Spiff:</span><span class="text-warning-400">$200</span></div>
+                <div class="flex justify-between"><span>Sueldo:</span><span class="text-emerald-400">22,000 DOP</span></div>
+              </div>
+            </div>
+            <div class="bg-dark-800/50 border border-dark-700 rounded-lg p-4">
+              <div class="flex justify-between mb-2"><span class="font-medium">VH-C3D4 (María)</span><span class="text-primary-400">$12,300 USD</span></div>
+              <div class="text-xs text-dark-400 space-y-1">
+                <div class="flex justify-between"><span>In-House:</span><span>$7,100</span></div>
+                <div class="flex justify-between"><span>Online:</span><span>$5,200</span></div>
+                <div class="flex justify-between"><span>Comisiones (11%):</span><span class="text-danger-400">$1,353</span></div>
+                <div class="flex justify-between"><span>Spiff:</span><span class="text-warning-400">$400</span></div>
+                <div class="flex justify-between"><span>Sueldo:</span><span class="text-dark-400">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: METAS -->
+      <div id="tab-metas" class="tab-panel p-6" style="display:none;">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-semibold">Metas Individuales</h2>
+          <button class="btn-primary px-4 py-2 text-sm">Actualizar Metas</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-dark-400 uppercase tracking-wider border-b border-dark-700">
+                <th class="pb-3 px-3">Vendedor</th>
+                <th class="pb-3 px-3 text-right">Meta Mensual USD</th>
+                <th class="pb-3 px-3 text-right">Vendido Mes USD</th>
+                <th class="pb-3 px-3 text-right">Progreso</th>
+                <th class="pb-3 px-3 text-right">Ventas #</th>
+                <th class="pb-3 px-3 text-right">Ticket Promedio</th>
+                <th class="pb-3 px-3 text-right">Comisión Estimada</th>
+                <th class="pb-3 px-3">Acción</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-700">
+              <tr class="hover:bg-dark-800/50">
+                <td class="py-3 px-3 font-medium">Paul Valerio</td>
+                <td class="py-3 px-3 text-right">$100,000</td>
+                <td class="py-3 px-3 text-right text-primary-400">$72,000</td>
+                <td class="py-3 px-3 text-right"><div class="w-32 h-2 bg-dark-700 rounded-full"><div class="h-full bg-primary-500 rounded-full" style="width:72%"></div></div><span class="text-xs text-primary-400">72%</span></td>
+                <td class="py-3 px-3 text-right">12</td>
+                <td class="py-3 px-3 text-right">$6,000</td>
+                <td class="py-3 px-3 text-right text-warning-400">$5,040</td>
+                <td class="py-3 px-3"><button class="text-primary-400 hover:text-primary-300 text-xs">Editar</button></td>
+              </tr>
+              <tr class="hover:bg-dark-800/50">
+                <td class="py-3 px-3 font-medium">Juan Pérez</td>
+                <td class="py-3 px-3 text-right">$10,000</td>
+                <td class="py-3 px-3 text-right text-emerald-400">$8,500</td>
+                <td class="py-3 px-3 text-right"><div class="w-32 h-2 bg-dark-700 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:85%"></div></div><span class="text-xs text-emerald-400">85%</span></td>
+                <td class="py-3 px-3 text-right">8</td>
+                <td class="py-3 px-3 text-right">$1,062</td>
+                <td class="py-3 px-3 text-right text-warning-400">$595</td>
+                <td class="py-3 px-3"><button class="text-primary-400 hover:text-primary-300 text-xs">Editar</button></td>
+              </tr>
+              <tr class="hover:bg-dark-800/50">
+                <td class="py-3 px-3 font-medium">María García</td>
+                <td class="py-3 px-3 text-right">$8,000</td>
+                <td class="py-3 px-3 text-right text-danger-400">$12,300</td>
+                <td class="py-3 px-3 text-right"><div class="w-32 h-2 bg-dark-700 rounded-full"><div class="h-full bg-danger-500 rounded-full" style="width:100%"></div></div><span class="text-xs text-danger-400">154%</span></td>
+                <td class="py-3 px-3 text-right">15</td>
+                <td class="py-3 px-3 text-right">$820</td>
+                <td class="py-3 px-3 text-right text-warning-400">$1,353</td>
+                <td class="py-3 px-3"><button class="text-primary-400 hover:text-primary-300 text-xs">Editar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: CONFIG GLOBAL -->
+      <div id="tab-config" class="tab-panel p-6 space-y-6" style="display:none;">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="card p-6">
+            <h3 class="text-sm font-medium text-dark-300 mb-4 flex items-center gap-2"><svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Meta Global</h3>
+            <div class="space-y-3">
+              <label class="block"><span class="text-xs text-dark-400">Meta Mensual (USD)</span><input type="number" class="input-dark mt-1" value="100000"></label>
+              <label class="block"><span class="text-xs text-dark-400">Meta Real (USD)</span><input type="number" class="input-dark mt-1" value="50000"></label>
+              <label class="block"><span class="text-xs text-dark-400">% Cierre Mínimo</span><input type="number" class="input-dark mt-1" value="40" max="100"></label>
+            </div>
+          </div>
+          <div class="card p-6">
+            <h3 class="text-sm font-medium text-dark-300 mb-4 flex items-center gap-2"><svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0l11 11m-11-11l11-11"/></svg> Sueldo Base (Quincenal)</h3>
+            <div class="space-y-3">
+              <label class="block"><span class="text-xs text-dark-400">Sueldo Base DOP</span><input type="number" class="input-dark mt-1" value="22000"></label>
+              <label class="block"><span class="text-xs text-dark-400">Días Pago</span><div class="flex gap-2 mt-1"><label class="flex items-center gap-1"><input type="checkbox" class="w-4 h-4" checked><span class="text-sm">Día 15</span></label><label class="flex items-center gap-1"><input type="checkbox" class="w-4 h-4" checked><span class="text-sm">Día 30</span></label></div></label>
+            </div>
+          </div>
+          <div class="card p-6">
+            <h3 class="text-sm font-medium text-dark-300 mb-4 flex items-center gap-2"><svg class="w-5 h-5 text-warning-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0l11 11m-11-11l11-11"/></svg> Tipo de Cambio</h3>
+            <div class="space-y-3">
+              <label class="block"><span class="text-xs text-dark-400">1 USD = DOP</span><input type="number" class="input-dark mt-1" value="58" step="0.01"></label>
+              <p class="text-xs text-dark-400">Actualización manual</p>
+            </div>
+          </div>
+          <div class="card p-6 sm:col-span-2">
+            <h3 class="text-sm font-medium text-dark-300 mb-4">Paquetes y Precios</h3>
+            <div class="grid gap-2 sm:grid-cols-2">
+              <div class="flex items-center justify-between bg-dark-900 p-3 rounded-lg border border-dark-700"><span>1 Año</span><input type="number" class="input-dark w-24 text-right" value="1000"></div>
+              <div class="flex items-center justify-between bg-dark-900 p-3 rounded-lg border border-dark-700"><span>2 Años</span><input type="number" class="input-dark w-24 text-right" value="2000"></div>
+              <div class="flex items-center justify-between bg-dark-900 p-3 rounded-lg border border-dark-700"><span>3 Años</span><input type="number" class="input-dark w-24 text-right" value="3500"></div>
+              <div class="flex items-center justify-between bg-dark-900 p-3 rounded-lg border border-dark-700"><span>5 Años</span><input type="number" class="input-dark w-24 text-right" value="5000"></div>
+            </div>
+            <p class="text-xs text-dark-400 mt-3">Variantes "Personalizado" (Packs, Solo Certificados, Certificados+Plataforma) usan precio manual</p>
+          </div>
+          <div class="card p-6 sm:col-span-2">
+            <h3 class="text-sm font-medium text-dark-300 mb-4">Comisiones por Tipo</h3>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="bg-dark-900 p-4 rounded-lg border border-dark-700 text-center"><p class="text-xs text-dark-400">Con Sueldo</p><p class="text-2xl font-bold text-warning-400">7%</p><p class="text-xs text-dark-400">From-to-back (procesable)</p></div>
+              <div class="bg-dark-900 p-4 rounded-lg border border-dark-700 text-center"><p class="text-xs text-dark-400">Sin Sueldo</p><p class="text-2xl font-bold text-danger-400">11%</p><p class="text-xs text-dark-400">Comisión pura</p></div>
+              <div class="bg-dark-900 p-4 rounded-lg border border-dark-700 text-center"><p class="text-xs text-dark-400">Spiff</p><p class="text-2xl font-bold text-primary-400">Variable</p><p class="text-xs text-dark-400">Por venta (editable)</p></div>
+            </div>
+          </div>
+          <div class="card p-6 sm:col-span-2">
+            <h3 class="text-sm font-medium text-dark-300 mb-4">Canales</h3>
+            <div class="grid gap-2 sm:grid-cols-3">
+              <div class="bg-dark-900 p-3 rounded-lg border border-dark-700"><span class="font-medium text-primary-400">In-House</span><p class="text-xs text-dark-400">Presencial</p></div>
+              <div class="bg-dark-900 p-3 rounded-lg border border-dark-700"><span class="font-medium text-emerald-400">Online</span><p class="text-xs text-dark-400">Web, Google, Meta, Email, Referido, SEO, Otro</p></div>
+            </div>
+          </div>
+          <div class="flex gap-3 pt-4 border-t border-dark-700">
+            <button class="btn-primary px-6 py-3">Guardar Configuración</button>
+            <button class="btn-secondary px-6 py-3">Restablecer Defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active', 'border-primary-400', 'text-primary-400');
+          b.classList.add('tab-inactive', 'text-dark-400');
+        });
+        btn.classList.remove('tab-inactive', 'text-dark-400');
+        btn.classList.add('tab-active', 'border-primary-400', 'text-primary-400');
+        document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+        document.getElementById('tab-' + tab).style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>

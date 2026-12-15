@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020617">
+  <meta name="description" content="Voyage.com - Panel de Ventas">
+  <title>Voyage.com - Ventas</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/public/icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            border: '#1E2536',
+            input: '#0f172a',
+            ring: '#10B981',
+            background: '#090B10',
+            card: '#11151F',
+            primary: '#10B981',
+            'primary-foreground': '#0F172A',
+            secondary: '#F59E0B',
+            'secondary-foreground': '#1F2937',
+            success: '#10B981',
+            warning: '#F59E0B',
+            danger: '#EF4444',
+            muted: '#7F8C8D',
+            'muted-foreground': '#94A3B8',
+          },
+          borderRadius: {
+            sm: '0.125rem',
+            DEFAULT: '0.25rem',
+            md: '0.375rem',
+            lg: '0.5rem',
+            xl: '0.75rem',
+            full: '9999px',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    :root {
+      --bg-main: #090B10;
+      --card-bg: #11151F;
+      --border-card: #1E2536;
+      --acento-verde: #10B981;
+      --acento-dorado: #F59E0B;
+      --texto-principal: #DFE2F1;
+      --texto-secundario: #94A3B8;
+      --focus-ring: #10B981;
+    }
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+    .scrollbar-thin { scrollbar-width: thin; scrollbar-color: #10B981 #0f172a; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #0f172a; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #10B981; border-radius: 3px; }
+    .input-dark { background: #0f172a !important; color: #fff !important; border: 1px solid #1E2536 !important; width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; transition: all; }
+    input, select, textarea { background: #0f172a !important; color: #fff !important; border: 1px solid #1E2536 !important; }
+    input::placeholder, select::placeholder, textarea::placeholder { color: #94A3B8 !important; }
+    input:focus, select:focus, textarea:focus { outline: none !important; border-color: #10B981 !important; box-shadow: 0 0 0 3px #10B98120 !important; }
+    .btn-primary { background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 500; transition: all; box-shadow: 0 0 12px #10B98120; }
+    .btn-primary:hover { background: #059669; }
+    .btn-secondary { background: #1E293B; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 500; transition: colors; border: 1px solid #334155; }
+    .btn-secondary:hover { background: #334155; }
+    .card { background: #11151F; border: 1px solid #1E2536; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); transition: all; }
+    .card:hover { border-color: #10B981; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 4px 12px -3px rgba(0, 0, 0, 0.2), 0 0 1px #10B98110; }
+    .tab-active { color: #10B981; border-bottom: 2px solid #10B981; font-weight: 600; }
+    .tab-inactive { color: #94A3B8; transition: color; }
+    .tab-inactive:hover { color: #FFFFFF; }
+    .btn-verde { background: #10B981; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 500; transition: all; box-shadow: 0 0 12px #10B98120; }
+    .btn-verde:hover { background: #059669; }
+    .btn-amarillo { background: #F59E0B; color: #1F2937; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 500; transition: all; box-shadow: 0 0 12px #F59E0B20; }
+    .btn-amarillo:hover { background: #D97706; }
+    .bg-acento-verde { background: #10B981; color: white; }
+    .bg-acento-dorado { background: #F59E0B; color: #1F2937; }
+    .text-acento-verde { color: #10B981; }
+    .text-acento-dorado { color: #F59E0B; }
+    .border-acento-verde { border-color: #10B981; }
+    .border-acento-dorado { border-color: #F59E0B; }
+    .shadow-acento-verde { box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.15), 0 2px 4px -1px rgba(16, 185, 129, 0.1); }
+    .shadow-acento-dorado { box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.15), 0 2px 4px -1px rgba(245, 158, 11, 0.1); }
+    .prose { color: #D1D5DB; }
+    .prose Inline { color: #D1D5DB; }
+    .prose strong { color: #F9FAFB; }
+    .prose a { color: #10B981; }
+    .prose a:hover { color: #059669; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="dark bg-dark-950 min-h-screen text-white font-sans scrollbar-thin" id="app">
+  <noscript>Necesitas habilitar JavaScript para usar esta aplicación.</noscript>
+  <script src="/public/vendor/xlsx.full.min.js"></script>
+  <script>
+    // Si el motor de Excel local no cargo (raro), se intenta el CDN.
+    if (!window.XLSX) {
+      document.write('<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"><\/script>');
+    }
+  </script>
+  <script src="/public/vendor/supabase.js"></script>
+  <script type="module" src="/src/main-ventas.js?v=7"></script>
+</body>
+</html>

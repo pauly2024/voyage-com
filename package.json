@@ -1,0 +1,27 @@
+{
+  "name": "voyage-sales-dashboard",
+  "version": "2.0.0",
+  "description": "Voyage.com Sales Dashboard - Dark theme, PWA, Supabase",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "build": "echo 'No build step - vanilla ES modules'",
+    "deploy": "vercel --prod",
+    "test": "playwright test",
+    "test:paridad": "playwright test tests/paridad.spec.js",
+    "test:report": "playwright show-report"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "canvas": "^3.2.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "serve": "^14.2.0",
+    "vercel": "^65.15.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

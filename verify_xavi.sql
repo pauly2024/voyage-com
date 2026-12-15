@@ -1,0 +1,1 @@
+select id, email, nombre, role, vendedor_id, activo from public.profiles where email = 'xavi@voyage.local';

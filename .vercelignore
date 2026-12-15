@@ -1,0 +1,13 @@
+node_modules
+.vercel
+test-results
+playwright-report
+blob-report
+.git
+supabase
+supabase-sql
+.env.test.local
+.env.local
+index-backup.html
+admin-backup.html
+_deploy.cjs

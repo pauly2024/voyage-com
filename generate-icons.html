@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate PWA Icons</title>
+</head>
+<body>
+  <canvas id="canvas" width="512" height="512"></canvas>
+  <button onclick="generateAll()">Generate All Icons</button>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    function drawIcon(size) {
+      canvas.width = size;
+      canvas.height = size;
+      
+      // Background
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#0ea5e9');
+      gradient.addColorStop(1, '#0369a1');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // Rounded corners
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.beginPath();
+      const radius = size * 0.2;
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      
+      // Voyage.com logo - checkmark circle
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = size * 0.06;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const radius2 = size * 0.25;
+      
+      // Circle
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius2, 0, Math.PI * 2);
+      ctx.stroke();
+      
+      // Checkmark
+      ctx.beginPath();
+      ctx.moveTo(centerX - radius2 * 0.35, centerY);
+      ctx.lineTo(centerX - radius2 * 0.05, centerY + radius2 * 0.3);
+      ctx.lineTo(centerX + radius2 * 0.35, centerY - radius2 * 0.3);
+      ctx.stroke();
+      
+      return canvas.toDataURL('image/png');
+    }
+    
+    function downloadBlob(dataUrl, filename) {
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      link.click();
+    }
+    
+    function generateAll() {
+      const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+      sizes.forEach(size => {
+        const dataUrl = drawIcon(size);
+        downloadBlob(dataUrl, `icon-${size}.png`);
+      });
+    }
+  </script>
+</body>
+</html>
